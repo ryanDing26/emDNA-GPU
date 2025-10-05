@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "emdna-python"
+version = "1.0.0"
+authors = [
+    {name = "Ryan Ding", email = "dingryan2@gmail.com"},
+]
+description = "GPU-accelerated DNA energy minimization software"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "numpy>=1.21.0",
+    "torch>=2.0.0",
+    "scipy>=1.7.0",
+    "h5py>=3.0.0",
+]
+
+[project.optional-dependencies]
+cuda = ["cupy-cuda12x>=11.0.0"]
+vis = ["pymol-open-source", "nglview", "plotly>=5.0.0"]
+dev = ["pytest>=7.0.0", "pytest-cov", "black", "flake8", "mypy"]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/emdna-python"
+Issues = "https://github.com/yourusername/emdna-python/issues"
+Documentation = "https://emdna-python.readthedocs.io"
+
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311']
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "--cov=emdna_gpu --cov-report=html"
