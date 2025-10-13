@@ -1,6 +1,8 @@
 # =====================================================================
 # Machine Learning Enhanced Optimization
 # =====================================================================
+import torch
+import torch.nn as nn
 
 class NeuralEnergyPredictor(nn.Module):
     """Neural network for fast energy prediction"""
