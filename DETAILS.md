@@ -21,7 +21,7 @@ emdna-gpu/
 │   ├── quickstart.md
 │   ├── api_reference.md
 │   └── examples.md
-├── emdna_gpu/
+├── emdna-gpu/
 │   ├── __init__.py
 │   ├── core.py                  # Main DNA structure classes
 │   ├── minimizer.py            # Energy minimization engine
@@ -35,28 +35,10 @@ emdna-gpu/
 │       ├── dna_params.py       # DNA parameter sets
 │       └── protein_params.py   # Protein binding parameters
 ├── tests/
-│   ├── __init__.py
 │   ├── test_core.py
 │   ├── test_minimizer.py
-│   ├── test_constraints.py
-│   ├── test_gpu.py
-│   └── test_io.py
 ├── examples/
-│   ├── basic_minimization.py
-│   ├── circular_dna.py
-│   ├── protein_binding.py
-│   ├── large_scale_simulation.py
-│   └── notebooks/
-│       ├── tutorial.ipynb
-│       └── advanced_usage.ipynb
-├── benchmarks/
 │   ├── benchmark_gpu.py
-│   ├── benchmark_minimizers.py
-│   └── results/
-└── data/
-    ├── sequences/
-    ├── structures/
-    └── proteins/
 ```
 
 ## Key Features of the Refactor
@@ -117,23 +99,3 @@ emdna-gpu/
    import emdna_gpu
    print(emdna_gpu.__version__)
    ```
-
-4. **Run Tests**:
-   ```bash
-   pytest tests/
-   ```
-
-## Performance Comparison
-
-The GPU-accelerated version provides significant speedups:
-- **Small structures (100 bp)**: 20-30x faster
-- **Medium structures (500 bp)**: 50-75x faster  
-- **Large structures (1000+ bp)**: 80-100x faster
-
-## Next Steps
-
-1. Add more sophisticated energy models
-2. Implement advanced constraints (e.g., loop formation)
-3. Add support for protein-protein interactions
-4. Integrate with molecular dynamics simulations
-5. Develop web-based visualization interface

@@ -1,6 +1,6 @@
 import torch
-from config import device, dtype
-from geometry import GeometricTransformations
+from emdna.config import device, dtype
+from emdna.geometry import GeometricTransformations
 
 class JacobianCalculator:
     """Calculate geometric Jacobians for gradient computation"""

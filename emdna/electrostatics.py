@@ -1,6 +1,6 @@
 import torch
 import numpy as np
-from config import device, dtype
+from emdna.config import device, dtype
 
 class ElectrostaticEnergy:
     """Debye-Hückel electrostatics for DNA"""

@@ -1,6 +1,6 @@
 import torch
 from typing import Tuple
-from config import device, dtype
+from emdna.config import device, dtype
 
 class GeometricTransformations:
     """Handle coordinate transformations and geometric operations"""

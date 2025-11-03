@@ -1,1 +1,0 @@
-These are areas in which I intend to build upon the package!

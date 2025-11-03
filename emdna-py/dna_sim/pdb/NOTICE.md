@@ -1,1 +1,0 @@
-Just use BioPython or also NumPy

@@ -3,19 +3,18 @@ import time
 import torch
 import numpy as np
 from torch.optim import LBFGS
-from config import device, dtype
-from scipy.optimize import minimize
+from emdna.config import device, dtype
 from typing import Dict, Tuple, Optional
-from jacobians import JacobianCalculator
-from geometry import GeometricTransformations
-from electrostatics import ElectrostaticEnergy
-from cg_gpu_optimizer import ConjugateGradientOptimizer
-from constraints import BoundaryCondition, ConstraintMethod, DNAConstraints
+from emdna.jacobians import JacobianCalculator
+from emdna.geometry import GeometricTransformations
+from emdna.electrostatics import ElectrostaticEnergy
+from emdna.cg_gpu_optimizer import ConjugateGradientOptimizer
+from emdna.constraints import BoundaryCondition, ConstraintMethod, DNAConstraints
 
 class TetramerDNAModel:
     """Complete DNA tetramer model with enhanced mathematical rigor"""
     
-    def __init__(self, force_constants_file=None, step_parameters_file=None, use_gpu=False):
+    def __init__(self, force_constants_file=None, step_parameters_file=None, use_gpu=False, electrostatics=False):
         """Initialize the tetramer model"""
         self.use_gpu = use_gpu and torch.cuda.is_available()
         self.device = device if self.use_gpu else torch.device('cpu')
@@ -220,7 +219,7 @@ class TetramerDNAModel:
         min_eig = torch.linalg.eigvalsh(K).min()
         if min_eig < 1e-6:
             K += (1e-6 - min_eig) * torch.eye(n_dof, device=self.device, dtype=dtype)
-        
+        K *= 1e-3
         return K, w0
     
     def elastic_energy(self, w: torch.Tensor, K: torch.Tensor, w0: torch.Tensor,
