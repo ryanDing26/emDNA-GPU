@@ -24,9 +24,8 @@ vis = ["pymol-open-source", "nglview", "plotly>=5.0.0"]
 dev = ["pytest>=7.0.0", "pytest-cov", "black", "flake8", "mypy"]
 
 [project.urls]
-Homepage = "https://github.com/yourusername/emdna-python"
-Issues = "https://github.com/yourusername/emdna-python/issues"
-Documentation = "https://emdna-python.readthedocs.io"
+Homepage = "https://github.com/ryanDing26/emDNA-GPU"
+Issues = "https://github.com/ryanDing26/emDNA-GPU/issues"
 
 [tool.black]
 line-length = 100

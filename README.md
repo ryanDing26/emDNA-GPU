@@ -1,16 +1,13 @@
 # emDNA GPU
 
-[![Python Version](https://img.shields.io/pypi/pyversions/emdna-gpu.svg)](https://pypi.org/project/emdna-gpu/)
-[![Documentation](https://readthedocs.org/projects/emdna-gpu/badge/?version=latest)](https://emdna-gpu.readthedocs.io)
-
 A Python refactor of the emDNA C++ software with GPU acceleration for energy minimization of DNA and DNA-protein complexes.
 
 ## Features
 
-- 🚀 **GPU Acceleration**: Up to 100x speedup using CUDA/PyTorch
+- 🚀 **GPU Acceleration**: Energy and gradient evaluation run on the GPU via PyTorch, with automatic fallback to CPU
 - 🧬 **DNA Modeling**: Base-pair level DNA structure modeling
 - 🔬 **Protein Binding**: Support for protein-DNA complex modeling
-- 📊 **Sequence-Dependent**: Incorporates sequence-dependent parameteric optimizaiton
+- 📊 **Sequence-Dependent**: Incorporates sequence-dependent parametric optimization
 - 🔄 **Circular DNA**: Support for closed DNA loops and minicircles
 
 ## Under Development
@@ -18,27 +15,25 @@ A Python refactor of the emDNA C++ software with GPU acceleration for energy min
 - ⚡ **Multiple Optimizers**: Adam, SGD, L-BFGS, and more
 - 📁 **File I/O**: HDF5, PDB, and custom format support
 - 🎨 **Visualization**: 3D structure visualization tools
+- 📈 **Benchmarks**: Measured CPU vs. GPU timings across sequence lengths
 
 ## Installation
 
-### Using pip
+Not yet published to PyPI — install from source.
+
+### From source
 
 ```bash
-pip install emdna
+git clone https://github.com/ryanDing26/emDNA-GPU.git
+cd emDNA-GPU
+pip install -e .
 ```
 
 ### Using conda
 
 ```bash
 conda env create -f environment.yml
-conda activate emdna
-```
-
-### From source
-
-```bash
-git clone https://github.com/yourusername/emdna-gpu.git
-cd emdna
+conda activate emdna-gpu
 pip install -e .
 ```
 
@@ -49,10 +44,6 @@ pip install -e .
 - CuPy (optional, for additional GPU operations)
 
 The software automatically detects and uses available GPUs. Falls back to CPU if no GPU is available.
-
-## Documentation
-
-Full documentation available at [https://emdna-gpu.readthedocs.io](https://emdna-gpu.readthedocs.io)
 
 ## Acknowledgments
 
